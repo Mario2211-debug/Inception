@@ -16,6 +16,7 @@ build_src
 .idea
 .DS_Store
 docs/_build
+secrets/
 docs/_static
 docs/_templates
 .gopath/
