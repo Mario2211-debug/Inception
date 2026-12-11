@@ -55,7 +55,7 @@ survives `docker compose down` and container rebuilds.
 
 ## Instructions
 
-Prerequisites: Docker Engine with the Compose plugin, `make`, and your user
+Prerequisites: Docker Engine with the Compose, `make`, and your user
 in the `docker` group.
 
 1. Add the domain to `/etc/hosts`:
