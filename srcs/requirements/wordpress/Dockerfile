@@ -26,4 +26,9 @@ COPY conf/www.conf /etc/php/8.2/fpm/pool.d/
 COPY tools/setup_wordpress.sh /usr/local/bin/
 RUN chmod +x /usr/local/bin/setup_wordpress.sh
 
+# PHP-FPM needs this directory for its PID file
+RUN mkdir -p /run/php
+
 EXPOSE 9000
+
+ENTRYPOINT ["/usr/local/bin/setup_wordpress.sh"]

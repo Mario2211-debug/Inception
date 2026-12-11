@@ -18,7 +18,7 @@ build: $(DATA_DIR)/mariadb $(DATA_DIR)/wordpress
 	docker compose -f $(COMPOSE_FILE) build
 
 # Start services
-up:
+up: $(DATA_DIR)/mariadb $(DATA_DIR)/wordpress
 	docker compose -f $(COMPOSE_FILE) up -d
 
 # Stop services

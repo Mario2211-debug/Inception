@@ -1,4 +1,6 @@
 services:
+
+## Database
   mariadb:
     build: 
       context: requirements/mariadb
@@ -17,6 +19,8 @@ services:
       - db_root_password
       - db_password
     restart: always
+
+# Wordpress
 
   wordpress:
     build:
@@ -39,6 +43,8 @@ services:
       - db_password
     restart: always
 
+# Nginx
+
   nginx:
     build:
       context: requirements/nginx
@@ -46,6 +52,8 @@ services:
     container_name: nginx
     depends_on:
       - wordpress
+    ports:
+      - "443:443"
     networks:
       - inception-network
     volumes:

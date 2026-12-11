@@ -1,5 +1,3 @@
-
-
 #!/bin/bash
 set -e
 
@@ -25,6 +23,8 @@ if [ ! -f /etc/nginx/ssl/nginx.crt ]; then
 else
     echo "SSL certificate already exists. Skipping generation."
 fi
+
+sed -i "s/\${DOMAIN_NAME}/${DOMAIN_NAME}/g" /etc/nginx/nginx.conf
 
 # Test nginx configuration before starting
 echo "Testing nginx configuration..."
