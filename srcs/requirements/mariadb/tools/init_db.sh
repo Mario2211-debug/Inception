@@ -43,7 +43,15 @@ if [ ! -f "$MARKER" ]; then
 
     # Wait for MariaDB to be ready
     echo "Waiting for MariaDB to be ready..."
-    until mysqladmin --socket=/run/mysqld/mysqld.sock ping >/dev/null 2>&1; do
+    # Bounded wait (30s): never loop forever in the entrypoint
+    for i in $(seq 1 30); do
+        if mysqladmin --socket=/run/mysqld/mysqld.sock ping >/dev/null 2>&1; then
+            break
+        fi
+        if [ "$i" -eq 30 ]; then
+            echo "Error: temporary MariaDB did not start after 30s" >&2
+            exit 1
+        fi
         sleep 1
     done
     echo "MariaDB is ready!"

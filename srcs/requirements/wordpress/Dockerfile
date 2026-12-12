@@ -16,6 +16,10 @@ RUN apt-get update && apt-get install -y \
   && ln -s /usr/sbin/php-fpm8.2 /usr/local/bin/php-fpm \
   && rm -rf /var/lib/apt/lists/*
 
+# Install WP-CLI (used by the setup script to install WordPress and create users)
+RUN wget -q https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -O /usr/local/bin/wp \
+  && chmod +x /usr/local/bin/wp
+
 # Create WordPress directory
 WORKDIR /var/www/html
 

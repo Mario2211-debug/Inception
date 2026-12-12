@@ -2,9 +2,29 @@
 COMPOSE_FILE = srcs/docker-compose.yml
 DATA_DIR = /home/$(USER)/data
 
-.PHONY: all build up down clean fclean re
+SECRETS_DIR = secrets
+
+.PHONY: all build up down clean fclean re secrets
 
 all: build up
+
+# Create any missing (or empty) secret file with random passwords.
+# Existing secrets are never overwritten.
+secrets:
+	@mkdir -p $(SECRETS_DIR)
+	@for f in db_root_password db_password; do \
+		if [ ! -s $(SECRETS_DIR)/$$f.txt ]; then \
+			head -c 18 /dev/urandom | base64 | tr -d '/+=' > $(SECRETS_DIR)/$$f.txt; \
+			chmod 600 $(SECRETS_DIR)/$$f.txt; \
+			echo "Generated $(SECRETS_DIR)/$$f.txt"; \
+		fi; \
+	done
+	@if [ ! -s $(SECRETS_DIR)/credentials.txt ]; then \
+		echo "WP_ADMIN_PASSWORD=$$(head -c 18 /dev/urandom | base64 | tr -d '/+=')" > $(SECRETS_DIR)/credentials.txt; \
+		echo "WP_USER_PASSWORD=$$(head -c 18 /dev/urandom | base64 | tr -d '/+=')" >> $(SECRETS_DIR)/credentials.txt; \
+		chmod 600 $(SECRETS_DIR)/credentials.txt; \
+		echo "Generated $(SECRETS_DIR)/credentials.txt"; \
+	fi
 
 # Create data directories
 $(DATA_DIR)/mariadb:
@@ -14,11 +34,11 @@ $(DATA_DIR)/wordpress:
 	mkdir -p $(DATA_DIR)/wordpress
 
 # Build images
-build: $(DATA_DIR)/mariadb $(DATA_DIR)/wordpress
+build: secrets $(DATA_DIR)/mariadb $(DATA_DIR)/wordpress
 	docker compose -f $(COMPOSE_FILE) build
 
 # Start services
-up: $(DATA_DIR)/mariadb $(DATA_DIR)/wordpress
+up: secrets $(DATA_DIR)/mariadb $(DATA_DIR)/wordpress
 	docker compose -f $(COMPOSE_FILE) up -d
 
 # Stop services
