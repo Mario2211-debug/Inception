@@ -35,6 +35,7 @@ services:
       - wordpress_data:/var/www/html
     environment:
       WORDPRESS_DB_HOST: mariadb
+      WP_URL: ${DOMAIN_NAME}
       WORDPRESS_DB_NAME: ${MYSQL_DATABASE}
       WORDPRESS_DB_USER: ${MYSQL_USER}
       WORDPRESS_DB_PASSWORD_FILE: /run/secrets/db_password
